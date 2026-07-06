@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Insights</p><h1>Meeting Analytics</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-6"><section class="panel chart-panel"><h2>Utilization by Employee</h2><canvas id="utilChart"></canvas></section></div>
+  <div class="col-lg-6"><section class="panel chart-panel"><h2>Meeting Count</h2><canvas id="meetingChart"></canvas></section></div>
+</div>
+<section class="panel mt-4">
+  <h2>Employee Analytics</h2>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Employee</th><th>Utilization</th><th>Meetings</th><th>Busy Hours</th><th>Longest Free Slot</th><th>Conflict %</th></tr></thead>
+      <tbody>{% for row in rows %}<tr><td class="fw-semibold">{{ row.name }}</td><td>{{ row.utilization }}%</td><td>{{ row.meetings }}</td><td>{{ row.busy_hours }}</td><td>{{ row.longest_free }}h</td><td>{{ row.conflict_pct }}%</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const analyticsRows = {{ rows|tojson }};
+makeBarChart("utilChart", analyticsRows.map(r => r.name), analyticsRows.map(r => r.utilization), "Utilization %", "#1d4ed8");
+makeBarChart("meetingChart", analyticsRows.map(r => r.name), analyticsRows.map(r => r.meetings), "Meetings", "#0891b2");
+</script>
+{% endblock %}

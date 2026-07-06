@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Global Search</p><h1>Search Results</h1></div></div>
+<section class="panel">
+  <form class="global-search wide mb-4"><i class="bi bi-search"></i><input name="q" class="form-control" value="{{ q }}" placeholder="Search employees, meetings, dates..."></form>
+  <h2>Employees</h2>
+  <p>{{ employees|map(attribute='name')|join(', ') if employees else 'No employee matches.' }}</p>
+  <h2 class="mt-4">Meetings</h2>
+  <p>{{ meetings|map(attribute='title')|join(', ') if meetings else 'No meeting matches.' }}</p>
+  <h2 class="mt-4">Dates and Busy Intervals</h2>
+  <p>{{ intervals|map(attribute='description')|join(', ') if intervals else 'No interval matches.' }}</p>
+</section>
+{% endblock %}

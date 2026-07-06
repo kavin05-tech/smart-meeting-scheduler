@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Greedy Scheduler</p><h1>Create Meeting</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2>Find Best Time</h2>
+      <form method="post" class="needs-validation" novalidate>
+        <label class="form-label">Meeting Title</label><input name="title" class="form-control" required>
+        <label class="form-label mt-3">Duration (minutes)</label><input name="duration" type="number" min="1" max="600" value="30" class="form-control" required>
+        <label class="form-label mt-3">Required Employees</label>
+        <select name="employee_ids" class="form-select" multiple size="6" required>{% for e in employees %}<option value="{{ e.id }}">{{ e.name }} - {{ e.department }}</option>{% endfor %}</select>
+        <label class="form-label mt-3">Preferred Date</label><input name="preferred_date" type="date" class="form-control date-today" required>
+        <label class="form-label mt-3">Priority</label>
+        <select name="priority" class="form-select"><option>High</option><option selected>Medium</option><option>Low</option></select>
+        <button class="btn btn-primary mt-4 w-100 animated-btn"><i class="bi bi-magic me-2"></i>Find Best Time</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-header"><h2>Meeting Schedule</h2><div><a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.export_pdf') }}"><i class="bi bi-filetype-pdf"></i></a> <a class="btn btn-sm btn-outline-primary" href="{{ url_for('main.export_csv') }}"><i class="bi bi-filetype-csv"></i></a></div></div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Title</th><th>Date</th><th>Time</th><th>Priority</th><th>Employees</th></tr></thead>
+          <tbody>
+            {% for meeting in meetings %}
+            <tr><td class="fw-semibold">{{ meeting.title }}</td><td>{{ meeting.date }}</td><td>{{ meeting.start_time|timefmt }} - {{ meeting.end_time|timefmt }}</td><td><span class="priority priority-{{ meeting.priority|lower }}">{{ meeting.priority }}</span></td><td>{{ meeting.employees|map(attribute='name')|join(', ') }}</td></tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center muted-row">No meetings scheduled.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

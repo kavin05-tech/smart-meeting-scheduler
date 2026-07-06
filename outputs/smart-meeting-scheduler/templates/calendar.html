@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Availability</p><h1>Calendar Management</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2>Add Busy Interval</h2>
+      <form method="post" class="needs-validation" novalidate>
+        <label class="form-label">Employee</label>
+        <select name="employee_id" class="form-select" required>{% for e in employees %}<option value="{{ e.id }}">{{ e.name }} - {{ e.department }}</option>{% endfor %}</select>
+        <label class="form-label mt-3">Date</label><input name="date" type="date" class="form-control date-today" required>
+        <div class="row"><div class="col"><label class="form-label mt-3">Start</label><input name="start_time" type="time" class="form-control" required></div><div class="col"><label class="form-label mt-3">End</label><input name="end_time" type="time" class="form-control" required></div></div>
+        <label class="form-label mt-3">Description</label><input name="description" class="form-control" required>
+        <button class="btn btn-primary mt-4 w-100 animated-btn"><i class="bi bi-calendar-plus me-2"></i>Add Interval</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-header"><h2>Chronological Intervals</h2><span class="badge text-bg-light">{{ intervals|length }} records</span></div>
+      <div class="table-responsive">
+        <table class="table align-middle data-filter-table">
+          <thead><tr><th>Employee</th><th>Date</th><th>Time</th><th>Description</th><th></th></tr></thead>
+          <tbody>
+            {% for interval in intervals %}
+            <tr>
+              <td class="fw-semibold">{{ interval.employee.name }}</td><td>{{ interval.date }}</td><td>{{ interval.start_time|timefmt }} - {{ interval.end_time|timefmt }}</td><td>{{ interval.description }}</td>
+              <td class="text-end"><form method="post" action="{{ url_for('main.delete_interval', interval_id=interval.id) }}" class="confirm-form"><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center muted-row">No busy intervals yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

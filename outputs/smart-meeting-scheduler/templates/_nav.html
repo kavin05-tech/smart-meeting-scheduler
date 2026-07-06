@@ -1,0 +1,13 @@
+<ul class="nav flex-column w-100">
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'dashboard' }}" href="{{ url_for('main.dashboard') }}"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'employees' }}" href="{{ url_for('main.employees') }}"><i class="bi bi-people"></i><span>Employees</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'calendar' }}" href="{{ url_for('main.calendar') }}"><i class="bi bi-calendar-week"></i><span>Calendar</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'meetings' }}" href="{{ url_for('main.meetings') }}"><i class="bi bi-stars"></i><span>Create Meeting</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'conflicts' }}" href="{{ url_for('main.conflicts') }}"><i class="bi bi-exclamation-triangle"></i><span>Conflict Detection</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'analytics' }}" href="{{ url_for('main.analytics') }}"><i class="bi bi-bar-chart"></i><span>Analytics</span></a></li>
+  <li class="nav-item"><a class="nav-link {{ 'active' if active == 'algorithm' }}" href="{{ url_for('main.algorithm') }}"><i class="bi bi-diagram-3"></i><span>Algorithm</span></a></li>
+</ul>
+<div class="sidebar-footer">
+  <a class="btn btn-primary w-100 animated-btn" href="{{ url_for('main.export_pdf') }}"><i class="bi bi-filetype-pdf me-2"></i>Export PDF</a>
+  <a class="btn btn-outline-primary w-100 mt-2" href="{{ url_for('main.export_csv') }}"><i class="bi bi-filetype-csv me-2"></i>Export CSV</a>
+</div>

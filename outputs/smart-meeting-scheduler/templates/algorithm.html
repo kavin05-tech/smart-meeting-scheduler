@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Algorithms and Data Structures</p><h1>Scheduling Engine</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-7">
+    <section class="panel">
+      <h2>Greedy Interval Scheduling</h2>
+      <p>The scheduler gathers every selected employee's busy intervals, sorts them by start time, merges overlaps, then scans once from the workday start to find the first free gap large enough for the requested duration.</p>
+      <div class="diagram">
+        <div class="interval a">9:00-10:30</div>
+        <div class="interval b">10:00-11:00</div>
+        <div class="interval c">13:00-14:00</div>
+        <div class="merge-arrow"><i class="bi bi-arrow-down"></i></div>
+        <div class="interval merged">9:00-11:00 merged</div>
+        <div class="gap">Earliest valid gap: 8:00-9:00 or after 11:00</div>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <section class="panel">
+      <h2>Complexity</h2>
+      <div class="stat-line"><span>Sorting</span><strong>O(n log n)</strong></div>
+      <div class="stat-line"><span>Interval merge</span><strong>O(n)</strong></div>
+      <div class="stat-line"><span>Gap scan</span><strong>O(n)</strong></div>
+      <div class="stat-line"><span>Total time</span><strong>O(n log n)</strong></div>
+      <div class="stat-line"><span>Space</span><strong>O(n)</strong></div>
+      <p class="mt-3 mb-0">Binary search is used for date-oriented global search over sorted date values.</p>
+    </section>
+  </div>
+</div>
+<section class="panel mt-4">
+  <h2>Data Structures Used</h2>
+  <div class="row g-3">
+    <div class="col-md"><div class="feature-chip"><i class="bi bi-list-ul"></i>Python Lists</div></div>
+    <div class="col-md"><div class="feature-chip"><i class="bi bi-braces"></i>Dictionaries</div></div>
+    <div class="col-md"><div class="feature-chip"><i class="bi bi-sort-down"></i>Sorting</div></div>
+    <div class="col-md"><div class="feature-chip"><i class="bi bi-lightning-charge"></i>Greedy Algorithm</div></div>
+    <div class="col-md"><div class="feature-chip"><i class="bi bi-intersect"></i>Interval Merge</div></div>
+  </div>
+</section>
+{% endblock %}

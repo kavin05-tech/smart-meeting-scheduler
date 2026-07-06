@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header"><div><p class="eyebrow">Directory</p><h1>Employee Management</h1></div></div>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <section class="panel">
+      <h2>Add Employee</h2>
+      <form method="post" class="needs-validation" novalidate>
+        <label class="form-label">Name</label><input name="name" class="form-control" required>
+        <label class="form-label mt-3">Employee ID</label><input name="employee_id" class="form-control" required>
+        <label class="form-label mt-3">Department</label><input name="department" class="form-control" required>
+        <button class="btn btn-primary mt-4 w-100 animated-btn"><i class="bi bi-person-plus me-2"></i>Add Employee</button>
+      </form>
+    </section>
+  </div>
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Employees</h2>
+        <form class="table-search"><input name="q" value="{{ q }}" class="form-control" placeholder="Search table..."></form>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Name</th><th>ID</th><th>Department</th><th class="text-end">Actions</th></tr></thead>
+          <tbody>
+            {% for employee in pagination.items %}
+            <tr>
+              <td class="fw-semibold">{{ employee.name }}</td>
+              <td>{{ employee.employee_id }}</td>
+              <td>{{ employee.department }}</td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#edit{{ employee.id }}" title="Edit"><i class="bi bi-pencil"></i></button>
+                <form method="post" action="{{ url_for('main.delete_employee', employee_id=employee.id) }}" class="d-inline confirm-form">
+                  <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button>
+                </form>
+              </td>
+            </tr>
+            <div class="modal fade" id="edit{{ employee.id }}" tabindex="-1">
+              <div class="modal-dialog">
+                <form class="modal-content" method="post" action="{{ url_for('main.edit_employee', employee_id=employee.id) }}">
+                  <div class="modal-header"><h5 class="modal-title">Edit Employee</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                  <div class="modal-body">
+                    <label class="form-label">Name</label><input name="name" class="form-control" value="{{ employee.name }}" required>
+                    <label class="form-label mt-3">Employee ID</label><input name="employee_id" class="form-control" value="{{ employee.employee_id }}" required>
+                    <label class="form-label mt-3">Department</label><input name="department" class="form-control" value="{{ employee.department }}" required>
+                  </div>
+                  <div class="modal-footer"><button class="btn btn-primary">Save</button></div>
+                </form>
+              </div>
+            </div>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <nav><ul class="pagination justify-content-end">
+        {% for page in pagination.iter_pages() %}
+          {% if page %}<li class="page-item {{ 'active' if page == pagination.page }}"><a class="page-link" href="{{ url_for('main.employees', page=page, q=q) }}">{{ page }}</a></li>{% endif %}
+        {% endfor %}
+      </ul></nav>
+    </section>
+  </div>
+</div>
+{% endblock %}

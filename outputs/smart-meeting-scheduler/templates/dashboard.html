@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Enterprise Scheduling Command Center</p>
+    <h1>Dashboard</h1>
+  </div>
+  <a href="{{ url_for('main.meetings') }}" class="btn btn-primary animated-btn"><i class="bi bi-plus-circle me-2"></i>Schedule Meeting</a>
+</div>
+
+<div class="row g-3">
+  {% set cards = [
+    ('Total Employees', stats.total_employees, 'bi-people-fill', 'blue'),
+    ('Total Meetings', stats.total_meetings, 'bi-calendar2-event', 'cyan'),
+    ("Today's Meetings", stats.todays_meetings, 'bi-clock-history', 'green'),
+    ('Avg. Calendar Utilization', stats.avg_utilization ~ '%', 'bi-activity', 'indigo'),
+    ('Scheduling Conflicts', stats.total_conflicts, 'bi-shield-exclamation', 'red')
+  ] %}
+  {% for label, value, icon, tone in cards %}
+  <div class="col-12 col-sm-6 col-xl">
+    <div class="metric-card tone-{{ tone }}">
+      <div>
+        <span>{{ label }}</span>
+        <strong>{{ value }}</strong>
+      </div>
+      <i class="bi {{ icon }}"></i>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-8">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Upcoming Meetings</h2>
+        <span class="badge text-bg-primary">Auto-refresh enabled</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Title</th><th>Date</th><th>Time</th><th>Priority</th><th>Employees</th></tr></thead>
+          <tbody>
+            {% for meeting in meetings %}
+            <tr>
+              <td class="fw-semibold">{{ meeting.title }}</td>
+              <td>{{ meeting.date }}</td>
+              <td>{{ meeting.start_time|timefmt }} - {{ meeting.end_time|timefmt }}</td>
+              <td><span class="priority priority-{{ meeting.priority|lower }}">{{ meeting.priority }}</span></td>
+              <td>{{ meeting.employees|length }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="text-center muted-row">No meetings scheduled.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="panel stats-panel">
+      <h2>Statistics</h2>
+      <div class="stat-line"><span>Average utilization</span><strong>{{ stats.avg_utilization }}%</strong></div>
+      <div class="stat-line"><span>Most booked employee</span><strong>{{ stats.most_booked }}</strong></div>
+      <div class="stat-line"><span>Least booked employee</span><strong>{{ stats.least_booked }}</strong></div>
+      <div class="stat-line"><span>Free hours</span><strong>{{ stats.free_hours }}</strong></div>
+      <div class="stat-line"><span>Conflicts resolved</span><strong>{{ stats.resolved }}</strong></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>setTimeout(() => location.reload(), 120000);</script>
+{% endblock %}
